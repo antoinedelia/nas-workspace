@@ -12,6 +12,6 @@ services:
       - /volume2/dockerssd/bazarr:/config
       - /volume1/data:/data
     restart: unless-stopped
-    image: ghcr.io/linuxserver/bazarr:1.6.2
+    image: ghcr.io/linuxserver/bazarr:1.6.3
 
 
