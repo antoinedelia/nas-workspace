@@ -76,7 +76,7 @@ def describe_stack(stack_dir: Path) -> dict[str, str]:
         mode = service.get("network_mode", "")
         if mode.startswith("container:"):
             network_modes.add(f"via {mode.split(':', 1)[1]}")
-        elif mode and mode != "bridge":
+        elif mode and mode not in ("bridge", "none") and not mode.startswith("service:"):
             network_modes.add(mode)
         uses_env_file = uses_env_file or "env_file" in service
 
@@ -93,7 +93,7 @@ def describe_stack(stack_dir: Path) -> dict[str, str]:
 
     return {
         "stack": f"`{stack_dir.name}`",
-        "images": "<br>".join(f"`{image}`" for image in images),
+        "images": "<br>".join(f"`{image}`" for image in dict.fromkeys(images)),
         "ports": ports_cell or "-",
         "variables": variables_cell or "-",
     }

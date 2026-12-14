@@ -4,5 +4,5 @@ services:
     container_name: cyberchef
     restart: unless-stopped
     ports:
-      - 4564:80
+      - 4564:8080
     image: ghcr.io/gchq/cyberchef:11.7.0
