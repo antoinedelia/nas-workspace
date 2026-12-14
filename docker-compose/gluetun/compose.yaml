@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
+    healthcheck:
+      start_period: 120s # the VPN can take a while to connect, and the apps below wait for it
     ports:
       - 8080:8080 # qbittorrent
       - 6881:6881 # qbittorrent
