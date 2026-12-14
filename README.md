@@ -36,11 +36,9 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `netalertx` | `ghcr.io/jokob-sk/netalertx` | host | - |
 | `nginx-proxy-manager` | `jc21/nginx-proxy-manager` | 81, 8341, 8766 | - |
 | `prowlarr` | `lscr.io/linuxserver/prowlarr` | 9797 | - |
-| `qbittorrent` | `lscr.io/linuxserver/qbittorrent` | via gluetun | - |
 | `radarr` | `ghcr.io/linuxserver/radarr` | 7878 | - |
 | `seerr` | `ghcr.io/seerr-team/seerr` | 5055 | - |
 | `sonarr` | `ghcr.io/linuxserver/sonarr` | 8989 | - |
-| `soulseek` | `slskd/slskd` | via gluetun | `SLSKD_VPN_GLUETUN_API_KEY`, `SLSKD_VPN_GLUETUN_URL` |
 | `stirling-pdf` | `frooodle/s-pdf` | 1646 | - |
 <!-- stacks:end -->
 
