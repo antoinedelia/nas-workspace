@@ -12,6 +12,8 @@ services:
     volumes:
       - /volume1/data:/data
       - /volume2/dockerssd/jellyfin:/config
+    devices:
+      - /dev/dri:/dev/dri # Intel GPU, for hardware transcoding (QSV)
     restart: unless-stopped
     image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls63
 
