@@ -57,6 +57,8 @@ def test_describe_stack_collects_images_ports_and_variables(tmp_path):
         "      - POSTGRES_PASSWORD=${DB_PASSWORD}\n"
         "    healthcheck:\n"
         '      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]\n'
+        "  backup:\n"
+        "    image: postgres:15.19\n"
         "  web:\n"
         "    image: example/web:1.0\n"
         "    ports:\n"
@@ -107,6 +109,24 @@ def test_replace_section_requires_markers():
     # Arrange / Act / Assert
     with pytest.raises(SystemExit):
         gen.replace_section("no markers here", "table")
+
+
+@pytest.mark.parametrize("mode", ["none", "service:vpn"])
+def test_describe_stack_ignores_network_modes_without_host_ports(tmp_path, mode):
+    # Arrange
+    stack = tmp_path / "shared"
+    stack.mkdir()
+    (stack / "compose.yaml").write_text(
+        "services:\n"
+        "  vpn:\n    image: example/vpn:1.0\n    ports:\n      - 8080:8080\n"
+        f"  app:\n    image: example/app:1.0\n    network_mode: {mode}\n"
+    )
+
+    # Act
+    row = gen.describe_stack(stack)
+
+    # Assert
+    assert row["ports"] == "8080"
 
 
 def test_describe_stack_ignores_default_bridge_network_mode(tmp_path):

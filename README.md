@@ -23,10 +23,10 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `filebrowser-quantum` | `gtstef/filebrowser` | 8147 | - |
 | `flaresolverr` | `ghcr.io/flaresolverr/flaresolverr` | 8191 | - |
 | `glance` | `glanceapp/glance` | 6699 | - |
-| `gluetun` | `qmcgaw/gluetun` | 1613, 5030, 5031, 5812, 6881, 8080, 8388, 8888, 50300 | `OPENVPN_PASSWORD`, `OPENVPN_USER` |
-| `homepage` | `ghcr.io/gethomepage/homepage` | 3000 | - |
+| `gluetun` | `qmcgaw/gluetun`<br>`lscr.io/linuxserver/qbittorrent`<br>`slskd/slskd` | 5030, 5031, 6881, 8080, 50300 | `OPENVPN_PASSWORD`, `OPENVPN_USER`, `SLSKD_VPN_GLUETUN_API_KEY`, `SLSKD_VPN_GLUETUN_URL` |
+| `homepage` | `ghcr.io/gethomepage/homepage`<br>`wollomatic/socket-proxy` | 3000 | `HOMEPAGE_AUTH_PASSWORD`, `HOMEPAGE_AUTH_SECRET` |
 | `jellyfin` | `lscr.io/linuxserver/jellyfin` | 8096 | - |
-| `joplin` | `postgres`<br>`joplin/server` | 5433, 22300 | `MAILER_AUTH_PASSWORD`, `MAILER_AUTH_USER`, `MAILER_NOREPLY_EMAIL`, `POSTGRES_DATABASE`, `POSTGRES_DB`, `POSTGRES_PASSWORD`, `POSTGRES_USER` |
+| `joplin` | `postgres`<br>`joplin/server` | 22300 | `MAILER_AUTH_PASSWORD`, `MAILER_AUTH_USER`, `MAILER_NOREPLY_EMAIL`, `POSTGRES_DATABASE`, `POSTGRES_DB`, `POSTGRES_PASSWORD`, `POSTGRES_USER` |
 | `komga` | `gotson/komga` | 25600 | - |
 | `lidarr` | `ghcr.io/linuxserver/lidarr` | 8686 | - |
 | `lubelog` | `ghcr.io/hargata/lubelogger` | 1996 | - |
@@ -36,11 +36,9 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `netalertx` | `ghcr.io/jokob-sk/netalertx` | host | - |
 | `nginx-proxy-manager` | `jc21/nginx-proxy-manager` | 81, 8341, 8766 | - |
 | `prowlarr` | `lscr.io/linuxserver/prowlarr` | 9797 | - |
-| `qbittorrent` | `lscr.io/linuxserver/qbittorrent` | via gluetun | - |
 | `radarr` | `ghcr.io/linuxserver/radarr` | 7878 | - |
 | `seerr` | `ghcr.io/seerr-team/seerr` | 5055 | - |
 | `sonarr` | `ghcr.io/linuxserver/sonarr` | 8989 | - |
-| `soulseek` | `slskd/slskd` | via gluetun | `SLSKD_VPN_GLUETUN_API_KEY`, `SLSKD_VPN_GLUETUN_URL` |
 | `stirling-pdf` | `frooodle/s-pdf` | 1646 | - |
 <!-- stacks:end -->
 

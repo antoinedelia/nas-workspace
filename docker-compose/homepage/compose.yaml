@@ -5,9 +5,37 @@ services:
     container_name: homepage
     environment:
       HOMEPAGE_ALLOWED_HOSTS: home.antoinedelia.fr,192.168.1.22:3000 # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+      HOMEPAGE_AUTH_ENABLED: "true"
+      HOMEPAGE_AUTH_SECRET: ${HOMEPAGE_AUTH_SECRET} # openssl rand -base64 32
+      HOMEPAGE_AUTH_PASSWORD: ${HOMEPAGE_AUTH_PASSWORD}
+      HOMEPAGE_EXTERNAL_URL: https://home.antoinedelia.fr
     ports:
       - 3000:3000
     volumes:
       - /volume2/dockerssd/homepage:/app/config # Make sure your local config directory exists
-      - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for docker integrations
+      - docker-socket:/var/run:ro # filtered docker.sock created by socket-proxy
+    depends_on:
+      - socket-proxy
     restart: unless-stopped
+
+  # Homepage is served publicly, so it can only list containers and read their stats.
+  socket-proxy:
+    image: wollomatic/socket-proxy:1.14.0
+    container_name: homepage-socket-proxy
+    user: "0:0" # the Docker socket is owned by root on Synology
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - -proxysocketendpoint=/proxy/docker.sock
+      - -allowGET=(/v1\.[0-9]+)?/containers/(json|[^/]+/stats)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - docker-socket:/proxy
+    restart: unless-stopped
+
+volumes:
+  docker-socket:

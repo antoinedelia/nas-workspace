@@ -14,6 +14,36 @@ services:
       timeout: 5s
       retries: 5
 
+  backup:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    init: true
+    user: 1026:100
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - /volume2/dockerssd/nametag-backup:/backups
+    environment:
+      - TZ=Europe/Paris
+      - PGHOST=db
+      - PGUSER=${DB_USER}
+      - PGPASSWORD=${DB_PASSWORD}
+      - PGDATABASE=${DB_NAME}
+    entrypoint: ["/bin/sh", "-c"]
+    # Dumps on start, then every 24h. One file per day of the month, so each is overwritten a month later.
+    command:
+      - |
+        while true; do
+          file="/backups/nametag-day-$$(date +%d).dump"
+          if pg_dump -Fc -f /backups/in-progress.tmp && mv /backups/in-progress.tmp "$$file"; then
+            echo "Backup written to $$file"
+          else
+            echo "Backup failed" >&2
+          fi
+          sleep 86400
+        done
+
   app:
     image: ghcr.io/mattogodoy/nametag:0.69.0
     restart: unless-stopped

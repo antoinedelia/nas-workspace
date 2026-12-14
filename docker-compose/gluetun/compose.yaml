@@ -7,18 +7,12 @@ services:
     cap_add:
       - NET_ADMIN
     ports:
-      - 8888:8888/tcp # HTTP proxy
-      - 8388:8388/tcp # Shadowsocks
-      - 8388:8388/udp # Shadowsocks
       - 8080:8080 # qbittorrent
       - 6881:6881 # qbittorrent
       - 6881:6881/udp # qbittorrent
       - 5030:5030 # soulseek
       - 5031:5031 # soulseek
       - 50300:50300 # soulseek
-      - 1613:1613 # joal
-      - 1613:1613/udp # joal
-      - 5812:3000 # firefox
     volumes:
       - /volume2/dockerssd/gluetun:/gluetun
     environment:
@@ -34,5 +28,43 @@ services:
       - VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
       - VPN_PORT_FORWARDING_DOWN_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8080/api/v2/app/setPreferences'
 
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.1
+    container_name: qbittorrent
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Europe/Paris
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=6881
+    volumes:
+      - /volume2/dockerssd/qbittorrent:/config
+      - /volume1/data:/data
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4000M # limit runaway RAM usage
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # recreate with gluetun, which owns the network
 
-
+  slskd:
+    image: slskd/slskd:0.26.2
+    container_name: slskd
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_VPN=true
+      - SLSKD_VPN_PORT_FORWARDING=true
+      - SLSKD_VPN_GLUETUN_URL=${SLSKD_VPN_GLUETUN_URL}
+      - SLSKD_VPN_GLUETUN_API_KEY=${SLSKD_VPN_GLUETUN_API_KEY}
+    volumes:
+      - /volume2/dockerssd/soulseek:/app
+    restart: unless-stopped
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true # recreate with gluetun, which owns the network

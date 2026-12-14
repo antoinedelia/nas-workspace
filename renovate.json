@@ -41,9 +41,10 @@
         "automergeType": "pr"
       },
       {
-        "description": "Exclude postgres from being updated in the joplin compose file as it requires an old version of postgres.",
+        "description": "Stay on postgres 15 in the joplin compose file, as a major upgrade needs a manual data migration. Minor updates are still allowed.",
         "matchPackageNames": ["postgres"],
         "matchFileNames": ["docker-compose/joplin/compose.yaml"],
+        "matchUpdateTypes": ["major"],
         "enabled": false
       },
       {
