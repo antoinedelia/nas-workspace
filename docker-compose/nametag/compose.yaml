@@ -45,7 +45,7 @@ services:
         done
 
   app:
-    image: ghcr.io/mattogodoy/nametag:0.69.0
+    image: ghcr.io/mattogodoy/nametag:0.70.0
     restart: unless-stopped
     user: 1026:100
     ports:
