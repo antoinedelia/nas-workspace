@@ -15,6 +15,6 @@ services:
     devices:
       - /dev/dri:/dev/dri # Intel GPU, for hardware transcoding (QSV)
     restart: unless-stopped
-    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls64
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls65
 
 
