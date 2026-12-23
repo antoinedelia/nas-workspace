@@ -45,7 +45,7 @@ services:
         done
 
   app:
-    image: joplin/server:3.7.6
+    image: joplin/server:3.8.1
     depends_on:
       db:
         condition: service_healthy
