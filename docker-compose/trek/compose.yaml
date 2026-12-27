@@ -1,6 +1,6 @@
 services:
   trek:
-    image: mauriceboe/trek:5.3.0
+    image: mauriceboe/trek:5.3.1
     container_name: trek
     restart: unless-stopped
     ports:
