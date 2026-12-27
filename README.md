@@ -45,11 +45,26 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 
 ## Upgrading Komodo
 
-To upgrade Komodo, find the [latest Komodo release](https://github.com/moghtech/komodo/releases).
+Komodo runs from `/volume2/dockerssd/komodo` on the NAS, outside of this repository. Run these commands from that folder.
 
-Then, following the [official setup Komodo documentation](https://komo.do/docs/setup/ferretdb), edit the `.env` file with the new image version.
+1. Find the [latest Komodo release](https://github.com/moghtech/komodo/releases) and read its release notes, especially the breaking changes.
+2. Back up the database, and check that a new folder appears in `backups`:
 
-Finally, run `sudo docker compose -p komodo -f docker-compose.yml --env-file .env up -d` to upgrade Komodo.
+   ```bash
+   sudo docker exec komodo-core-1 km database backup -y
+   ```
+
+3. Make sure you have a copy of `keys/encryption.key` outside of the NAS. Komodo can't read its secrets without it, and the database backups don't include it.
+4. Set the new version in `COMPOSE_KOMODO_IMAGE_TAG` in the `.env` file.
+5. Upgrade Komodo:
+
+   ```bash
+   sudo docker compose -p komodo -f docker-compose.yml --env-file .env up -d
+   ```
+
+6. Check that the server is connected in Komodo, and that `sudo docker logs --tail 40 komodo-core-1` shows no new errors.
+
+Going back to an older version can require restoring the database backup, so check the release notes before changing the version back. See also the [official setup documentation](https://komo.do/docs/setup/ferretdb).
 
 ## Resources
 
