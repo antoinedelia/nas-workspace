@@ -40,6 +40,7 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `seerr` | `ghcr.io/seerr-team/seerr` | 5055 | - |
 | `sonarr` | `ghcr.io/linuxserver/sonarr` | 8989 | - |
 | `stirling-pdf` | `frooodle/s-pdf` | 1646 | - |
+| `trek` | `mauriceboe/trek` | 3002 | `ENCRYPTION_KEY` |
 <!-- stacks:end -->
 
 ## Upgrading Komodo
