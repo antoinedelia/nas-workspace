@@ -17,6 +17,18 @@
         "versioning": "semver"
       },
       {
+        "description": "Ignore a mistagged Lidarr image: 8.1.2135 is really 0.8.1, from 2021.",
+        "matchDatasources": ["docker"],
+        "matchPackageNames": ["ghcr.io/linuxserver/lidarr", "lscr.io/linuxserver/lidarr"],
+        "allowedVersions": "!/^8\\.1\\.2135$/"
+      },
+      {
+        "description": "Ignore mistagged qBittorrent images: 14.3.9 and 20.04.1 are old builds from 2021 and 2022.",
+        "matchDatasources": ["docker"],
+        "matchPackageNames": ["ghcr.io/linuxserver/qbittorrent", "lscr.io/linuxserver/qbittorrent"],
+        "allowedVersions": "!/^(14\\.3\\.9|20\\.04\\.1)$/"
+      },
+      {
         "description": "Parse LinuxServer Jellyfin tags like 12.3ubu2604-ls56 (version + Ubuntu base + build number).",
         "matchDatasources": ["docker"],
         "matchPackageNames": ["lscr.io/linuxserver/jellyfin", "linuxserver/jellyfin"],

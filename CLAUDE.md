@@ -24,6 +24,7 @@ docker compose -f docker-compose/<app>/compose.yaml config -q
   About half the compose files use CRLF line endings. Preserve them when editing (a Python read/write round-trip silently converts them to LF).
 - `renovate.json`: per-package rules. When adding an image that needs special handling, add a rule here. Existing rules:
   - strict `semver` versioning for the linuxserver qbittorrent and lidarr images
+  - old mistagged versions ignored for the same two images (lidarr `8.1.2135`, qbittorrent `14.3.9` and `20.04.1`)
   - `beszel` and `beszel-agent` grouped into a single PR
   - patch updates automerge for metube, glance and homepage only (as PRs)
   - postgres major updates disabled in `joplin` (stays on 15, minor updates still apply)
