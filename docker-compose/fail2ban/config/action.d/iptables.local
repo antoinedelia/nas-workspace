@@ -1,7 +1,10 @@
 # DSM uses the legacy iptables backend, not the nftables one.
+# Its kernel has no REJECT target, so banned traffic is dropped instead.
 
 [Init]
 iptables = iptables-legacy <lockingopt>
+blocktype = DROP
 
 [Init?family=inet6]
 iptables = ip6tables-legacy <lockingopt>
+blocktype = DROP
