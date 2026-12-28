@@ -28,8 +28,11 @@ FAILURES = [
     (302, "POST", "prowlarr.antoinedelia.fr", "/login?returnUrl=%2F"),
     (401, "POST", "music.antoinedelia.fr", "/auth/login"),
     (400, "POST", "proxy.antoinedelia.fr", "/api/tokens"),
+    (401, "POST", "komodo.antoinedelia.fr", "/auth/login/LoginLocalUser"),
 ]
 IGNORED = [
+    (200, "POST", "komodo.antoinedelia.fr", "/auth/login/GetLoginOptions"),
+    (401, "POST", "komodo.antoinedelia.fr", "/read/ListStacks"),
     (401, "GET", "demandes.antoinedelia.fr", "/api/v1/auth/me"),
     (401, "GET", "drive.antoinedelia.fr", "/api/users?username=self"),
     (200, "POST", "drive.antoinedelia.fr", "/api/auth/login?username=admin"),
