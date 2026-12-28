@@ -100,3 +100,34 @@ FORGED = (
 )
 def test_forged_line_in_url_or_agent_ignored(log_line):
     assert matched_hosts(log_line) == []
+
+
+def dsm_line(method, uri, length):
+    """DSM answers 200 to every login, so only the reply size tells a failure apart."""
+    return line(200, method, "nas.antoinedelia.fr", uri).replace("[Length 25]", f"[Length {length}]")
+
+
+@pytest.mark.parametrize(
+    ("method", "uri"),
+    [
+        ("POST", "/webapi/entry.cgi?api=SYNO.API.Auth"),
+        ("GET", "/webapi/entry.cgi?api=SYNO.API.Auth&version=7&method=login&account=a&passwd=b"),
+        ("GET", "/webapi/auth.cgi?version=3&api=SYNO.API.Auth&method=login"),
+    ],
+)
+def test_dsm_failed_logins_match(method, uri):
+    assert matched_hosts(dsm_line(method, uri, 38)) == ["203.0.113.7"]
+
+
+@pytest.mark.parametrize(
+    ("uri", "length"),
+    [
+        ("/webapi/entry.cgi?api=SYNO.API.Auth", 274),  # password accepted, 2FA code asked
+        ("/webapi/entry.cgi?api=SYNO.API.Auth", 378),  # signed in
+        ("/webapi/entry.cgi/SYNO.API.Auth", 50),
+        ("/webapi/entry.cgi/SYNO.Core.Desktop.PersonalUpdater", 38),
+        ("/webapi/entry.cgi", 38),
+    ],
+)
+def test_dsm_other_requests_ignored(uri, length):
+    assert matched_hosts(dsm_line("POST", uri, length)) == []
