@@ -1,0 +1,37 @@
+services:
+  fail2ban:
+    container_name: fail2ban
+    image: lscr.io/linuxserver/fail2ban:1.1.0-r2-ls53
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Europe/Paris
+    volumes:
+      - /volume2/dockerssd/fail2ban:/config
+      - /volume2/dockerssd/npm/data/logs:/remotelogs/npm:ro
+      # The image copies /defaults/fail2ban into /config at every start.
+      # Don't mount these under /config: the image changes the ownership of that folder.
+      # create_host_path: false fails the deploy instead of creating an empty folder for a missing file.
+      - type: bind
+        source: ./config/filter.d/npm-login.conf
+        target: /defaults/fail2ban/filter.d/npm-login.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./config/jail.d/npm-login.conf
+        target: /defaults/fail2ban/jail.d/npm-login.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./config/action.d/iptables.local
+        target: /defaults/fail2ban/action.d/iptables.local
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped

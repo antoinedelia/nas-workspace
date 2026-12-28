@@ -35,6 +35,12 @@
         "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?<compatibility>ubu\\d+)-ls(?<build>\\d+)$"
       },
       {
+        "description": "Parse LinuxServer fail2ban tags like 1.1.0-r2-ls53 (version + package revision + build number).",
+        "matchDatasources": ["docker"],
+        "matchPackageNames": ["lscr.io/linuxserver/fail2ban", "linuxserver/fail2ban"],
+        "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-r(?<build>\\d+)-ls(?<revision>\\d+)$"
+      },
+      {
         "description": "Group Beszel and Beszel-Agent updates into a single Pull Request.",
         "matchDatasources": ["docker"],
         "matchPackageNames": ["henrygd/beszel", "henrygd/beszel-agent"],

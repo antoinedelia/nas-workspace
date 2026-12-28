@@ -43,6 +43,22 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `trek` | `mauriceboe/trek` | 3002 | `ENCRYPTION_KEY` |
 <!-- stacks:end -->
 
+## fail2ban
+
+Bans an IP after repeated failed logins, based on the Nginx Proxy Manager logs. The covered sites are listed in `docker-compose/fail2ban/config/filter.d/npm-login.conf`.
+
+Bans are IPv4 only: the covered hosts have no IPv6 (AAAA) DNS record. Adding one requires checking that bans work over IPv6.
+
+After editing a file in `docker-compose/fail2ban/config`, restart the stack in Komodo.
+
+```bash
+# status and banned IPs
+sudo docker exec fail2ban fail2ban-client status npm-login
+
+# unban an IP
+sudo docker exec fail2ban fail2ban-client set npm-login unbanip <IP>
+```
+
 ## Upgrading Komodo
 
 Komodo runs from `/volume2/dockerssd/komodo` on the NAS, outside of this repository. Run these commands from that folder.
