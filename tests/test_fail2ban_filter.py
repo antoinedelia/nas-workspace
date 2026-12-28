@@ -22,13 +22,22 @@ FAILURES = [
     (401, "POST", "media.antoinedelia.fr", "/Users/0123456789abcdef0123456789abcdef/Authenticate?pw=x"),
     (401, "POST", "drive.antoinedelia.fr", "/api/auth/login?username=test"),
     (403, "POST", "drive.antoinedelia.fr", "/api/auth/login?username=admin"),
+    (302, "POST", "sonarr.antoinedelia.fr", "/login?returnUrl=%2F"),
+    (302, "POST", "radarr.antoinedelia.fr", "/login?returnUrl=%2F"),
+    (302, "POST", "lidarr.antoinedelia.fr", "/login?returnUrl=%2F"),
+    (302, "POST", "prowlarr.antoinedelia.fr", "/login?returnUrl=%2F"),
+    (401, "POST", "music.antoinedelia.fr", "/auth/login"),
+    (400, "POST", "proxy.antoinedelia.fr", "/api/tokens"),
 ]
 IGNORED = [
     (401, "GET", "demandes.antoinedelia.fr", "/api/v1/auth/me"),
     (401, "GET", "drive.antoinedelia.fr", "/api/users?username=self"),
     (200, "POST", "drive.antoinedelia.fr", "/api/auth/login?username=admin"),
     (200, "POST", "media.antoinedelia.fr", "/Users/authenticatebyname"),
-    (302, "POST", "sonarr.antoinedelia.fr", "/login?returnUrl=%2F"),
+    (200, "GET", "sonarr.antoinedelia.fr", "/login?returnUrl=/&loginFailed=true"),
+    (200, "GET", "proxy.antoinedelia.fr", "/api/tokens"),
+    (200, "POST", "proxy.antoinedelia.fr", "/api/tokens"),
+    (200, "POST", "music.antoinedelia.fr", "/auth/login"),
     (403, "POST", "torrent.antoinedelia.fr", "/login"),
     (401, "POST", "media.antoinedelia.fr", "/Sessions/Playing"),
 ]
