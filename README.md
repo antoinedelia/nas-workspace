@@ -20,6 +20,7 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `cross-seed` | `ghcr.io/cross-seed/cross-seed` | 2468 | - |
 | `cyberchef` | `ghcr.io/gchq/cyberchef` | 4564 | - |
 | `ddns-updater` | `qmcgaw/ddns-updater` | 8008 | `SHOUTRRR_ADDRESSES` |
+| `fail2ban` | `lscr.io/linuxserver/fail2ban` | host | - |
 | `filebrowser-quantum` | `gtstef/filebrowser` | 8147 | - |
 | `flaresolverr` | `ghcr.io/flaresolverr/flaresolverr` | 8191 | - |
 | `glance` | `glanceapp/glance` | 6699 | - |
