@@ -20,6 +20,7 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `cross-seed` | `ghcr.io/cross-seed/cross-seed` | 2468 | - |
 | `cyberchef` | `ghcr.io/gchq/cyberchef` | 4564 | - |
 | `ddns-updater` | `qmcgaw/ddns-updater` | 8008 | `SHOUTRRR_ADDRESSES` |
+| `fail2ban` | `lscr.io/linuxserver/fail2ban` | host | - |
 | `filebrowser-quantum` | `gtstef/filebrowser` | 8147 | - |
 | `flaresolverr` | `ghcr.io/flaresolverr/flaresolverr` | 8191 | - |
 | `glance` | `glanceapp/glance` | 6699 | - |
@@ -42,6 +43,22 @@ Generated from `docker-compose/*/compose.yaml` by `scripts/generate_readme_table
 | `stirling-pdf` | `frooodle/s-pdf` | 1646 | - |
 | `trek` | `mauriceboe/trek` | 3002 | `ENCRYPTION_KEY` |
 <!-- stacks:end -->
+
+## fail2ban
+
+Bans an IP after repeated failed logins, based on the Nginx Proxy Manager logs. The covered sites are listed in `docker-compose/fail2ban/config/filter.d/npm-login.conf`.
+
+Bans are IPv4 only: the covered hosts have no IPv6 (AAAA) DNS record. Adding one requires checking that bans work over IPv6.
+
+After editing a file in `docker-compose/fail2ban/config`, restart the stack in Komodo.
+
+```bash
+# status and banned IPs
+sudo docker exec fail2ban fail2ban-client status npm-login
+
+# unban an IP
+sudo docker exec fail2ban fail2ban-client set npm-login unbanip <IP>
+```
 
 ## Upgrading Komodo
 

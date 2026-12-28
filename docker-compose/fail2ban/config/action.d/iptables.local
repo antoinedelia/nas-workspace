@@ -1,0 +1,7 @@
+# DSM uses the legacy iptables backend, not the nftables one.
+
+[Init]
+iptables = iptables-legacy <lockingopt>
+
+[Init?family=inet6]
+iptables = ip6tables-legacy <lockingopt>
